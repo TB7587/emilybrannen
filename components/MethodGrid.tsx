@@ -37,7 +37,16 @@ export function MethodGrid({ method, title }: { method: MethodNode; title: strin
   const rows: Cell[][] = Array.from({ length: counter.n }, () => []);
   place(root, root.height + 1, rows, true);
 
+  // Five or more actions won't fit across a phone, so the table scrolls sideways there.
+  const wide = root.height >= 5;
+
   return (
+    <>
+    {wide && (
+      <p className="mb-2 text-center text-[0.72rem] font-medium uppercase tracking-[0.18em] text-barn sm:hidden print:hidden">
+        Swipe sideways for the last steps →
+      </p>
+    )}
     <div className="method-scroll overflow-x-auto">
       <table className="method-grid w-full border-collapse text-left text-[0.84rem] sm:text-[0.95rem]" aria-label={`${title}: ingredients and method, read left to right`}>
         <tbody>
@@ -72,5 +81,6 @@ export function MethodGrid({ method, title }: { method: MethodNode; title: strin
         </tbody>
       </table>
     </div>
+    </>
   );
 }
