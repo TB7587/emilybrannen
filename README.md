@@ -103,6 +103,7 @@ Only `title`, `slug`, `date`, `category`, `heroImage` and `keyword` are required
 - `instagram: https://www.instagram.com/emily.brannen/reel/XXXX/` adds a "Watch the video on Instagram" button.
 - A recipe with no `ingredients` yet shows "The full recipe isn't written up here yet" above that button.
 - `note: "..."` adds a small boxed note under the post text with a link to the disclaimer page (used for health or safety reminders).
+- An ingredient line that starts with `# ` becomes a sub-heading in the list, e.g. `- "# Frosting"`.
 - `ingredientsHeading: Alfredo sauce` labels a list that covers only part of the dish.
 - No photo yet? Run `node scripts/make-placeholders.mjs` to make a simple title card at the `heroImage` path. It never overwrites a real photo.
 

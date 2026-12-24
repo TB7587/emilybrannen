@@ -53,7 +53,7 @@ export default async function RecipePage({ params }: Params) {
           ...(recipe.cookTime != null && { cookTime: isoDuration(recipe.cookTime) }),
           ...(total != null && { totalTime: isoDuration(total) }),
           ...(recipe.servings != null && { recipeYield: `${recipe.servings} servings` }),
-          recipeIngredient: recipe.ingredients,
+          recipeIngredient: recipe.ingredients.filter((i) => !i.startsWith("# ")),
           recipeInstructions: recipe.steps.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text, url: `${url}#step-${i + 1}` })),
           ...(recipe.instagram && { sameAs: recipe.instagram }),
           mainEntityOfPage: url,

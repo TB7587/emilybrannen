@@ -25,6 +25,14 @@ export function Checklist({ storageKey, items }: { storageKey: string; items: st
   return (
     <ul className="divide-y divide-linen">
       {items.map((item, i) => {
+        // "# Frosting" is a sub-heading inside the list, not something to tick off.
+        if (item.startsWith("# ")) {
+          return (
+            <li key={i} className="pb-1 pt-5 first:pt-2">
+              <span className="eyebrow">{item.slice(2)}</span>
+            </li>
+          );
+        }
         const on = checked.includes(i);
         return (
           <li key={i}>

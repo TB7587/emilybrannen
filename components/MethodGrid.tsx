@@ -43,7 +43,7 @@ export function MethodGrid({ method, title }: { method: MethodNode; title: strin
   return (
     <>
     {wide && (
-      <p className="mb-2 text-center text-[0.72rem] font-medium uppercase tracking-[0.18em] text-barn sm:hidden print:hidden">
+      <p className={`mb-2 text-center text-[0.72rem] font-medium uppercase tracking-[0.18em] text-barn print:hidden ${root.height >= 7 ? "" : "sm:hidden"}`}>
         Swipe sideways for the last steps →
       </p>
     )}
